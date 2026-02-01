@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://cc1xdr0t6gimg"]
+
+[ext_resource type="Script" uid="uid://brq154qu05egu" path="res://tscn/enemy.gd" id="1_girae"]
+[ext_resource type="Texture2D" uid="uid://dwobo8oqa2b85" path="res://Enemy_resoure/red/d2.png" id="1_ribdr"]
+[ext_resource type="Texture2D" uid="uid://dhntu2mx5613y" path="res://Enemy_resoure/red/d1.png" id="2_girae"]
+[ext_resource type="Texture2D" uid="uid://clg47os2aiboj" path="res://Enemy_resoure/red/d3.png" id="3_81i22"]
+[ext_resource type="Texture2D" uid="uid://bptru0xc4myw6" path="res://Enemy_resoure/red/r1.png" id="4_b3emb"]
+[ext_resource type="Texture2D" uid="uid://bvcmfn65fk2ql" path="res://Enemy_resoure/red/r.png" id="5_81i22"]
+[ext_resource type="Texture2D" uid="uid://bhd0kskdx3eyy" path="res://Enemy_resoure/red/r3.png" id="5_i7e06"]
+[ext_resource type="Texture2D" uid="uid://edvpw5t0t8gk" path="res://Enemy_resoure/red/r2.png" id="6_67f2s"]
+[ext_resource type="Texture2D" uid="uid://cyld3t3v2cnf8" path="res://Enemy_resoure/red/u2.png" id="7_idy5x"]
+[ext_resource type="Texture2D" uid="uid://eb3bphrh0tlf" path="res://Enemy_resoure/red/u1.png" id="8_qwr85"]
+[ext_resource type="Texture2D" uid="uid://cvaj1exl8bcfb" path="res://Enemy_resoure/red/u3.png" id="9_5qrh0"]
+[ext_resource type="AudioStream" uid="uid://cyikdt5gij0tc" path="res://character_resoure/laser-gun-174976.mp3" id="12_b3emb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eeoxd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ribdr")
+}],
+"loop": true,
+"name": &"red_d_idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_girae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_ribdr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_81i22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_ribdr")
+}],
+"loop": true,
+"name": &"red_d_walk",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_81i22")
+}],
+"loop": true,
+"name": &"red_r_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_67f2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b3emb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_i7e06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b3emb")
+}],
+"loop": true,
+"name": &"red_r_walk",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_idy5x")
+}],
+"loop": true,
+"name": &"red_u_idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_qwr85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_idy5x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5qrh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_idy5x")
+}],
+"loop": true,
+"name": &"red_u_walk",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w61r2"]
+size = Vector2(76, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81i22"]
+size = Vector2(26, 103)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1799715977 node_paths=PackedStringArray("visual_enemy", "animator", "patrol_points")]
+position = Vector2(0, 1)
+motion_mode = 1
+script = ExtResource("1_girae")
+move_speed = 70.0
+visual_enemy = NodePath("visual_enemy")
+animator = NodePath("visual_enemy/AnimatedSprite2D")
+patrol_points = [null, null]
+
+[node name="visual_enemy" type="Node2D" parent="." unique_id=289966602]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="visual_enemy" unique_id=435371117]
+position = Vector2(6, 13.000001)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_eeoxd")
+animation = &"red_r_walk"
+offset = Vector2(63, 6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1689498851]
+position = Vector2(13, 45.5)
+shape = SubResource("RectangleShape2D_w61r2")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=350303396]
+path_desired_distance = 10.0
+
+[node name="IdleTimer" type="Timer" parent="." unique_id=721632560]
+wait_time = 1.5
+one_shot = true
+
+[node name="VisionPivot" type="Node2D" parent="." unique_id=424892477]
+
+[node name="RayCast2D" type="RayCast2D" parent="VisionPivot" unique_id=1799558941]
+target_position = Vector2(300, 0)
+
+[node name="VisionCone" type="Area2D" parent="VisionPivot" unique_id=79157736]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionPivot/VisionCone" unique_id=681185366]
+polygon = PackedVector2Array(24, 2, 384, -449, 576, -321, 704, -193, 776, -1, 704, 183, 576, 319, 384, 439)
+
+[node name="BackStabZone" type="Area2D" parent="VisionPivot" unique_id=1015262964]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisionPivot/BackStabZone" unique_id=1921567516]
+position = Vector2(-28, 2.5)
+shape = SubResource("RectangleShape2D_81i22")
+
+[node name="SfxLaser" type="AudioStreamPlayer2D" parent="." unique_id=1717501908]
+stream = ExtResource("12_b3emb")
+
+[connection signal="body_entered" from="VisionPivot/VisionCone" to="." method="_on_vision_cone_body_entered"]
+[connection signal="body_exited" from="VisionPivot/VisionCone" to="." method="_on_vision_cone_body_exited"]
+[connection signal="body_entered" from="VisionPivot/BackStabZone" to="." method="_on_back_stab_zone_body_entered"]
+[connection signal="body_exited" from="VisionPivot/BackStabZone" to="." method="_on_back_stab_zone_body_exited"]

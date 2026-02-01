@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://6p4bxwpotgsj"]
+
+[ext_resource type="Script" uid="uid://bywovvmckr1s2" path="res://computer.gd" id="1_18hgq"]
+[ext_resource type="Texture2D" uid="uid://c7uq840olkoux" path="res://map/computer.png" id="1_gxl5a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18hgq"]
+size = Vector2(52, 60.5)
+
+[node name="Computer" type="Area2D" unique_id=1859621225]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_18hgq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1047853084]
+texture = ExtResource("1_gxl5a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803766840]
+position = Vector2(0, 2.75)
+shape = SubResource("RectangleShape2D_18hgq")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=308879023]
+offset_left = -21.0
+offset_top = -67.0
+offset_right = 19.0
+offset_bottom = -27.0
+max_value = 1.0
+value = 1.0
